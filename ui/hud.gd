@@ -354,6 +354,7 @@ func _build_build_bar() -> void:
 	for type in GameData.TURRET_ORDER:
 		var d: Dictionary = GameData.TURRETS[type]
 		var b := Button.new()
+		UIKit.no_focus(b)
 		b.custom_minimum_size = Vector2(108, 126)
 		b.tooltip_text = "%s  [%s]\n%s" % [d.name, d.key, d.desc]
 		b.pressed.connect(func(): game.set_build_type(type))
@@ -403,6 +404,7 @@ func _build_build_bar() -> void:
 ## Returns [button, dial, icon, key label]. The key badge is hidden on touch.
 func _ability_button(icon_kind: String, key: String, tip: String, cb: Callable) -> Array:
 	var b := Button.new()
+	UIKit.no_focus(b)
 	b.custom_minimum_size = Vector2(88, 88)
 	b.tooltip_text = tip
 	b.pressed.connect(cb)
@@ -1143,6 +1145,7 @@ func show_perks(options: Array) -> void:
 	for id in options:
 		var d: Dictionary = GameData.PERKS[id]
 		var b := Button.new()
+		UIKit.no_focus(b)
 		b.custom_minimum_size = Vector2(220, 250) * sk
 		b.add_theme_stylebox_override("normal", UIKit.sbox("sq_grey.png", 20, Vector4(8, 8, 8, 8), Color(1.08, 1.06, 1.0)))
 		b.add_theme_stylebox_override("hover", UIKit.sbox("sq_yellow.png", 20, Vector4(8, 8, 8, 8)))

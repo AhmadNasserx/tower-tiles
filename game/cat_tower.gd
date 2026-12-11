@@ -60,9 +60,10 @@ func _process(delta: float) -> void:
 	if _target:
 		_look_at(_target.global_position)
 		if _cooldown <= 0.0:
-			_cooldown = 1.0 / game.hero_rate()
+			_cooldown = maxf(_cooldown + 1.0 / game.hero_rate(), 0.0)
 			_throw()
 	else:
+		_cooldown = maxf(_cooldown, 0.0) # don't bank throws while idle
 		_idle(delta)
 
 

@@ -355,8 +355,12 @@ func _process(delta: float) -> void:
 	if _target:
 		_face(_target.global_position, delta)
 	_cooldown -= delta
-	if _cooldown <= 0.0 and _target:
-		_cooldown = 1.0 / get_rate()
+	if not _target:
+		_cooldown = maxf(_cooldown, 0.0) # don't bank shots while idle
+	elif _cooldown <= 0.0:
+		# Carry the overshoot into the next shot: frames are longer in game time
+		# at 2x/3x, and resetting would drop that time on every shot.
+		_cooldown = maxf(_cooldown + 1.0 / get_rate(), 0.0)
 		_fire()
 
 

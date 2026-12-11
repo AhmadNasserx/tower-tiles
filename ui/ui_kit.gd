@@ -107,6 +107,7 @@ static func button_styles(color: String, square := false) -> Dictionary:
 
 
 static func style_button(b: Button, color: String, square := false) -> void:
+	no_focus(b)
 	var st := button_styles(color, square)
 	for k in st:
 		b.add_theme_stylebox_override(k, st[k])
@@ -118,6 +119,12 @@ static func style_button(b: Button, color: String, square := false) -> void:
 	if light:
 		b.add_theme_constant_override("outline_size", 6)
 		b.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.35))
+
+
+## Mouse and touch only: a focused button would swallow Space/Enter (ui_accept)
+## and press itself again instead of letting the game's shortcuts run.
+static func no_focus(c: Control) -> void:
+	c.focus_mode = Control.FOCUS_NONE
 
 
 static func theme() -> Theme:

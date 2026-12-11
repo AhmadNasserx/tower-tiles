@@ -513,12 +513,14 @@ func _wave_cleared() -> void:
 	for t: Turret in turrets.values():
 		if t.def.kind == "income":
 			var amount := t.payout()
+			var start_pos := t.global_position
 			get_tree().create_timer(delay, false).timeout.connect(func():
-				if is_instance_valid(t):
-					overlay.fly_coins(t.global_position + Vector3(0, 1.4, 0), amount, 5)
-					fx.coins(t.global_position)
-					overlay.text_3d(t.global_position + Vector3(0, 2.0, 0), "+%d" % amount, GameData.C_GOLD, 1.3)
-					Sfx.play("cash", 1.0, 0.05))
+				# The gold is earned already, so pay it even if the cat was sold meanwhile.
+				var p: Vector3 = t.global_position if is_instance_valid(t) else start_pos
+				overlay.fly_coins(p + Vector3(0, 1.4, 0), amount, 5)
+				fx.coins(p)
+				overlay.text_3d(p + Vector3(0, 2.0, 0), "+%d" % amount, GameData.C_GOLD, 1.3)
+				Sfx.play("cash", 1.0, 0.05))
 			delay += 0.2
 	if perk("interest") > 0:
 		var interest := mini(int(gold * 0.06 * perk("interest")), 60)

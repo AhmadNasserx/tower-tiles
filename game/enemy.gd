@@ -203,8 +203,15 @@ func _flash() -> void:
 
 func apply_slow(amount: float, time: float) -> void:
 	var resist := 0.5 if is_boss else 1.0
-	slow_amount = maxf(slow_amount, amount * resist)
-	slow_time = maxf(slow_time, time)
+	var a := amount * resist
+	if slow_time <= 0.0 or a > slow_amount + 0.001:
+		# Nothing active, or a stronger slow: it takes over with its own duration.
+		slow_amount = a
+		slow_time = time
+	elif a >= slow_amount - 0.001:
+		# The same strength refreshes the timer.
+		slow_time = maxf(slow_time, time)
+	# A weaker slow while a stronger one runs is ignored, so it can't extend it.
 
 
 func apply_stun(time: float) -> void:
